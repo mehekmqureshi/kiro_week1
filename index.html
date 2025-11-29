@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Time Finder</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Meeting Time Finder</h1>
+            <p>Convert meeting times across time zones</p>
+        </header>
+
+        <main>
+            <div id="error-container" class="error-container hidden" role="alert" aria-live="polite"></div>
+
+            <form id="conversion-form">
+                <div class="form-section">
+                    <h2>Source Time</h2>
+                    
+                    <div class="form-group">
+                        <label for="source-date">Date</label>
+                        <input type="date" id="source-date" name="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="source-time">Time</label>
+                        <input type="time" id="source-time" name="time" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="source-zone">Source Time Zone</label>
+                        <select id="source-zone" name="sourceZone" required>
+                            <option value="">Select a time zone...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Target Time Zones</h2>
+                    
+                    <div class="form-group">
+                        <label for="target-zones">Select one or more time zones</label>
+                        <select id="target-zones" name="targetZones" multiple size="8" required aria-label="Target time zones for conversion"></select>
+                        </select>
+                        <small>Hold Ctrl (Cmd on Mac) to select multiple zones</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Convert Times</button>
+            </form>
+
+            <div id="results-container" class="results-container hidden">
+                <h2>Conversion Results</h2>
+                <div id="results-table-wrapper"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
